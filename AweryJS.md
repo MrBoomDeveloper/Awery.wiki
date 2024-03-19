@@ -66,17 +66,17 @@ A repository is a container containing a bunch of extensions. This can be either
 }
 ```
 
-## Specification
-### Features
+# Specification
+## Features
 - "account_login" - Adds an account login button and the ability to add it to a backup copy.
 - "account_track" - Declares the extension as a tracker and synchronizes changes with the server.
 - "search_feed" - Media search 
 - "search_tags" - Search for tags to search or filter by them.
-### Methods
+## Methods
 - aweryManifest(): Manifest
 - awerySearchMedia(query: SearchQuery): SearchResponse
-### Types
-#### SearchQuery
+## Types
+### SearchQuery
 ```js
 {
     query: string,
@@ -84,7 +84,7 @@ A repository is a container containing a bunch of extensions. This can be either
     excludeTags: string[]
 }
 ```
-#### SearchResponse
+### SearchResponse
 ```js
 {
     page: number,
@@ -93,7 +93,7 @@ A repository is a container containing a bunch of extensions. This can be either
     items: CatalogMedia[]
 }
 ```
-#### CatalogMedia
+### CatalogMedia
 ```js
 {
     title: string,
@@ -102,7 +102,7 @@ A repository is a container containing a bunch of extensions. This can be either
     poster?: ImageVersions
 }
 ```
-#### ImageVersions
+### ImageVersions
 ```js
 {
     extraLarge?: string,
@@ -111,7 +111,7 @@ A repository is a container containing a bunch of extensions. This can be either
     small?: string
 }
 ```
-#### Manifest
+### Manifest
 ```js
 {
     title: string,
