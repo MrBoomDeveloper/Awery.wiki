@@ -66,6 +66,39 @@ A repository is a container containing a bunch of extensions. This can be either
 }
 ```
 
+# Feature implementation
+After declaring features in the manifest, the application will be able to call the functions associated with them. For example, after adding the "account_login" feature, you should declare the following function in your script:
+
+```js
+function aweryLogin(session) {
+    if(session.get("password") == null) {
+        return {
+            error: "no_password",
+            fields: [
+                { id: "password", title: "Password" }
+            ]
+        }
+    }
+
+    if(session.get("password" != "secret") {
+        return {
+            error: "incorrect_password",
+            fields: [
+                { id: "password", title: "Password" }
+            ]
+        }
+    }
+
+    return {
+        success: true,
+        save: [ "password" ],
+        username: "Admin"
+    }
+}
+```
+
+After this, in the application you will be able to authenticate into your account and save it for further operations!
+
 # Specification
 ## Features
 - "account_login" - Adds an account login button and the ability to add it to a backup copy.
@@ -73,47 +106,42 @@ A repository is a container containing a bunch of extensions. This can be either
 - "search_feed" - Media search 
 - "search_tags" - Search for tags to search or filter by them.
 ## Methods
-- aweryManifest(): Manifest
-- awerySearchMedia(query: SearchQuery): SearchResponse
+#### aweryManifest(): Manifest
+> Requires a Single script file method
+#### awerySearchMedia(query: SearchQuery): SearchResponse
+> Requires "search_media" feature
+#### aweryLogin(session: SavedSession): LoginResult
+> Requires "account_login" feature
 ## Types
-### SearchQuery
-```js
-{
+```typescript
+interface SearchQueey {
     query: string,
     includeTags: string[],
     excludeTags: string[]
 }
-```
-### SearchResponse
-```js
-{
+
+interface SearchResponse {
     page: number,
     hasNextPage: boolean,
     hasPreviousPage: boolean,
     items: CatalogMedia[]
 }
-```
-### CatalogMedia
-```js
-{
+
+interface CatalogMedia {
     title: string,
     description?: string,
     banner?: string,
     poster?: ImageVersions
 }
-```
-### ImageVersions
-```js
-{
+
+interface ImageVersions {
     extraLarge?: string,
     large?: string,
     medium?: string,
     small?: string
 }
-```
-### Manifest
-```js
-{
+
+interface Manifest {
     title: string,
     id: string,
     version: string,
@@ -121,4 +149,19 @@ A repository is a container containing a bunch of extensions. This can be either
     scripts?: string[],
     features: string[]
 }
+
+interface LoginResult {
+    username?: string,
+    save?: string,
+    error?: "no_password" | "incorrect_password",
+    fields?: LoginField[],
+    success?: boolean
+}
+
+interface LoginField {
+    id: string,
+    title: string
+}
+
+type SavedSession = Map<string, string>
 ```
